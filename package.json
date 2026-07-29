@@ -1,0 +1,15 @@
+{
+  "name": "dingtalk-weekly-report-writer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "通过钉钉官方 Workspace CLI 读取日志模板并安全创建周报",
+  "scripts": {
+    "dws": "dws",
+    "auth:status": "dws auth status",
+    "report:help": "dws report --help",
+    "test": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File ./tests/Test-PayloadAndDryRun.ps1"
+  },
+  "dependencies": {
+    "dingtalk-workspace-cli": "1.0.54"
+  }
+}

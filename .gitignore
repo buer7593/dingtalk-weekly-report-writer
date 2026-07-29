@@ -1,0 +1,5 @@
+node_modules/
+.dws/
+auth/
+temp/
+*.log
