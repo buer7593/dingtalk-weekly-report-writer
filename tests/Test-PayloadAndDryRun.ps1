@@ -44,7 +44,8 @@ if ($payload[0].content -notmatch ([string][char]0x5468 + [string][char]0x62A5))
 
 & (Join-Path $projectRoot "scripts/Submit-DingTalkReport.ps1") `
     -TemplateId "MOCK_TEMPLATE" `
-    -ContentsFile $payloadPath
+    -ContentsFile $payloadPath `
+    -ToUserIds "mock-user"
 
 if ($LASTEXITCODE -ne 0) {
     throw "DWS dry-run failed."
@@ -54,6 +55,7 @@ try {
     & (Join-Path $projectRoot "scripts/Submit-DingTalkReport.ps1") `
         -TemplateId "MOCK_TEMPLATE" `
         -ContentsFile $payloadPath `
+        -ToUserIds "mock-user" `
         -Submit `
         -ErrorAction Stop
     throw "Submission guard did not block the request."
@@ -105,7 +107,8 @@ if (-not [string]::IsNullOrEmpty($weeklyPayload[1].content)) {
 
 & (Join-Path $projectRoot "scripts/Invoke-DingTalkWeeklyReport.ps1") `
     -ReportPath $markdownPath `
-    -ConfigPath $configPath
+    -ConfigPath $configPath `
+    -ToUserIds "mock-user"
 if ($LASTEXITCODE -ne 0) {
     throw "End-to-end weekly report dry-run failed."
 }

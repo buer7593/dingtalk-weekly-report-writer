@@ -5,6 +5,9 @@ param(
     [Parameter(Mandatory = $true)]
     [string]$ContentsFile,
 
+    [Parameter(Mandatory = $true)]
+    [string]$ToUserIds,
+
     [string]$Profile = "",
 
     [switch]$Submit,
@@ -38,6 +41,7 @@ $arguments = @(
     "report", "entry", "submit",
     "--template-id", $TemplateId,
     "--contents-file", $ContentsFile,
+    "--to-user-ids", $ToUserIds,
     "--format", "json"
 )
 

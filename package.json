@@ -10,6 +10,6 @@
     "test": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File ./tests/Test-PayloadAndDryRun.ps1"
   },
   "dependencies": {
-    "dingtalk-workspace-cli": "1.0.54"
+    "dingtalk-workspace-cli": "1.0.65"
   }
 }

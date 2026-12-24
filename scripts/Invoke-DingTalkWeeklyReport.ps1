@@ -6,6 +6,9 @@ param(
 
     [string]$Profile = "",
 
+    [Parameter(Mandatory = $true)]
+    [string]$ToUserIds,
+
     [switch]$Submit,
 
     [string]$ConfirmText = ""
@@ -32,6 +35,7 @@ $contentsPath = Join-Path $projectRoot "temp/report-contents.json"
 $submitArgs = @{
     TemplateId = $config.templateId
     ContentsFile = $contentsPath
+    ToUserIds = $ToUserIds
     Profile = $Profile
 }
 if ($Submit) {
